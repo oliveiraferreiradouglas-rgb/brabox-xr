@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brabox XR - Construção Geométrica</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container-jogo" id="app">
+    <!-- Cabeçalho com título, pontuação e botão de tema -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>Brabox XR</h1>
+        <p class="subtitulo">Obra de Geometria no Campo</p>
+      </div>
+      <div class="placar-area">
+        <span class="etiqueta" id="texto-rodada">Rodada 1 de 5</span>
+        <span class="etiqueta destaque" id="texto-pontos">Pontos: 0</span>
+        <button type="button" class="btn-tema" id="btn-tema" aria-label="Alternar tema claro e escuro">
+          Tema
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel do desafio atual -->
+    <section class="painel-desafio" aria-live="polite">
+      <h2 id="titulo-desafio">Preparando a obra...</h2>
+      <p id="descricao-desafio">Leia as instruções para escolher a forma certa.</p>
+    </section>
+
+    <!-- Cenário principal do campo e da casa em construção (desenhado em SVG) -->
+    <section class="cenario-wrapper" aria-label="Canteiro de obras no campo">
+      <svg id="cenario-svg" viewBox="0 0 800 360" role="img" aria-label="Campo verde com construtores e partes da casa">
+        <!-- Céu e nuvens -->
+        <rect class="ceu" x="0" y="0" width="800" height="255" />
+        <g class="nuvens" opacity="0.85">
+          <ellipse cx="140" cy="60" rx="45" ry="18" fill="#ffffff" />
+          <ellipse cx="170" cy="55" rx="35" ry="22" fill="#ffffff" />
+          <ellipse cx="520" cy="75" rx="50" ry="16" fill="#ffffff" />
+          <ellipse cx="555" cy="70" rx="32" ry="20" fill="#ffffff" />
+        </g>
+
+        <!-- Gramado do campo -->
+        <rect class="grama" x="0" y="255" width="800" height="105" />
+        <path class="colina" d="M0,255 Q200,225 420,255 T800,255 L800,275 L0,275 Z" />
+
+        <!-- Sol (Rodada 5 - Círculo) -->
+        <g id="alvo-sol" class="slot-obra" data-alvo="sol">
+          <circle cx="690" cy="72" r="38" class="molde" />
+          <g class="peca-construida oculto">
+            <circle cx="690" cy="72" r="38" fill="#fbbf24" stroke="#d97706" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- Árvore no quintal (Tronco fixo + Copa no alvo da Rodada 4 - Trapézio) -->
+        <g id="arvore-base">
+          <rect x="135" y="195" width="24" height="65" rx="4" fill="#78350f" />
+        </g>
+        <g id="alvo-copa" class="slot-obra" data-alvo="copa">
+          <polygon points="115,140 179,140 202,200 92,200" class="molde" />
+          <g class="peca-construida oculto">
+            <polygon points="115,140 179,140 202,200 92,200" fill="#16a34a" stroke="#14532d" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- Base da Casa: Parede (Rodada 1 - Quadrado) -->
+        <g id="alvo-parede" class="slot-obra" data-alvo="parede">
+          <rect x="310" y="135" width="160" height="125" class="molde" />
+          <g class="peca-construida oculto">
+            <rect x="310" y="135" width="160" height="125" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- Telhado da Casa (Rodada 2 - Triângulo) -->
+        <g id="alvo-telhado" class="slot-obra" data-alvo="telhado">
+          <polygon points="390,62 292,135 488,135" class="molde" />
+          <g class="peca-construida oculto">
+            <polygon points="390,62 292,135 488,135" fill="#dc2626" stroke="#7f1d1d" stroke-width="3" />
+          </g>
+        </g>
+
+        <!-- Porta da Casa (Rodada 3 - Retângulo) -->
+        <g id="alvo-porta" class="slot-obra" data-alvo="porta">
+          <rect x="342" y="185

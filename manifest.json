@@ -1,0 +1,16 @@
+{
+  "slug": "brabox-xr",
+  "title": "Brabox XR",
+  "author": "Douglas",
+  "authorClass": "37",
+  "discipline": "Programação e Robótica",
+  "grades": [6, 7, 8, 9],
+  "tags": ["geometria", "formas-geometricas", "matematica", "construcao"],
+  "description": "Jogo educacional em que você ajuda construtores no campo a montar uma casa e seu jardim escolhendo as formas geométricas certas.",
+  "instructions": "Leia o pedido da obra em cada rodada, observe o molde destacado no desenho e clique na peça geométrica correspondente para construir o objeto.",
+  "duration": "2-4 min",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-11-30"
+}
